@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOUND — Información</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #efe08d;
+        color: #6b565f;
+      }
+
+      .navbar-hound {
+        background: #0b1823;
+        border-top: 3px solid #d9b85a;
+      }
+
+      .navbar-hound .nav-link {
+        color: #f4f0e6 !important;
+        font-weight: 700;
+        text-decoration: none;
+        font-family: cursive;
+        font-size: 1.1rem;
+        margin: 0 10px;
+      }
+
+      .logo-mini {
+        height: 54px;
+        object-fit: contain;
+      }
+
+      .cart-icon,
+      .profile-icon {
+        font-size: 2.1rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .profile-wrapper {
+        position: relative;
+      }
+
+      .profile-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .profile-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        background: #fff8db;
+        border: 1px solid #d8c89c;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+        min-width: 220px;
+        padding: 12px;
+        display: none;
+        z-index: 999;
+      }
+
+      .profile-menu.show {
+        display: block;
+      }
+
+      .profile-menu p {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #6a5560;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: #2f7a43;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+
+      .logout-btn:hover {
+        background: #245d33;
+      }
+
+      .page-wrap {
+        padding: 28px 24px 20px;
+        min-height: calc(100vh - 80px);
+      }
+
+      .titulo {
+        text-align: center;
+        font-family: cursive;
+        font-size: 3.5rem;
+        color: #6b565f;
+        margin-top: 10px;
+        margin-bottom: 30px;
+      }
+
+      .texto-box {
+        max-width: 900px;
+        margin: 0 auto;
+        color: #6f5a63;
+        font-size: 1.15rem;
+        line-height: 2;
+        text-align: left;
+        background: #fff8db;
+        border: 1px solid #e2d4b0;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .texto-box p {
+        margin-bottom: 24px;
+      }
+
+      .texto-box p:last-child {
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 991px) {
+        .titulo {
+          font-size: 2.5rem;
+        }
+
+        .navbar-hound .nav-link {
+          font-size: 1rem;
+        }
+
+        .texto-box {
+          font-size: 1.02rem;
+          line-height: 1.8;
+          padding: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-hound px-3 px-lg-4 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="inicio.html">
+          <img
+            src="./img/houndlogo.jpg"
+            alt="HOUND logo"
+            class="logo-mini"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navHound"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navHound">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="descargas.html">Descargas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="comprar.html">Comprar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="informacion.html">Información</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-flex align-items-center gap-3 justify-content-center justify-content-lg-end">
+            <a href="carrito.html" class="text-decoration-none">
+              <i class="bi bi-cart3 cart-icon"></i>
+            </a>
+
+            <div class="profile-wrapper">
+              <button class="profile-btn" onclick="toggleProfileMenu()">
+                <i class="bi bi-person-circle profile-icon"></i>
+              </button>
+
+              <div class="profile-menu" id="profileMenu">
+                <p><strong>Usuario:</strong> <span id="nombreUsuario">Cargando...</span></p>
+                <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="page-wrap">
+      <h1 class="titulo">Acerca de HOUND</h1>
+
+      <div class="texto-box">
+        <p>
+          HOUND es un proyecto orientado al desarrollo de una plataforma
+          terrestre de apoyo para misiones de reconocimiento, monitoreo y
+          rescate en zonas de riesgo.
+        </p>
+
+        <p>
+          La idea principal del sistema es permitir que un vehículo pueda entrar
+          primero a un entorno complejo, recopilar información del terreno y
+          apoyar la toma de decisiones antes de una intervención directa.
+        </p>
+
+        <p>
+          Además de su aplicación en rescate, el proyecto representa una base
+          académica y tecnológica para integrar componentes de robótica,
+          sensores, comunicación y control.
+        </p>
+
+        <p>
+          HOUND funciona como una visión de innovación aplicada, donde la
+          tecnología se pone al servicio de la seguridad, la exploración y la
+          optimización de recursos.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      const token = sessionStorage.getItem("token");
+      const nombre = sessionStorage.getItem("nombre");
+
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      if (nombre) {
+        document.getElementById("nombreUsuario").textContent = nombre;
+      }
+
+      function toggleProfileMenu() {
+        document.getElementById("profileMenu").classList.toggle("show");
+      }
+
+      function cerrarSesion() {
+        if (!confirm("¿Seguro que deseas cerrar sesión?")) return;
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      }
+
+      window.addEventListener("click", function (e) {
+        const menu = document.getElementById("profileMenu");
+        const button = document.querySelector(".profile-btn");
+
+        if (
+          menu &&
+          button &&
+          !menu.contains(e.target) &&
+          !button.contains(e.target)
+        ) {
+          menu.classList.remove("show");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

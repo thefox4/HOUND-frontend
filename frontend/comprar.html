@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOUND — Comprar</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #efe08d;
+        color: #6b565f;
+      }
+
+      .navbar-hound {
+        background: #0b1823;
+        border-top: 3px solid #d9b85a;
+      }
+
+      .navbar-hound .nav-link {
+        color: #f4f0e6 !important;
+        font-weight: 700;
+        text-decoration: none;
+        font-family: cursive;
+        font-size: 1.1rem;
+        margin: 0 10px;
+      }
+
+      .logo-mini {
+        height: 54px;
+        object-fit: contain;
+      }
+
+      .cart-icon,
+      .profile-icon {
+        font-size: 2.1rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .profile-wrapper {
+        position: relative;
+      }
+
+      .profile-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .profile-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        background: #fff8db;
+        border: 1px solid #d8c89c;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+        min-width: 220px;
+        padding: 12px;
+        display: none;
+        z-index: 999;
+      }
+
+      .profile-menu.show {
+        display: block;
+      }
+
+      .profile-menu p {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #6a5560;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: #2f7a43;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+
+      .logout-btn:hover {
+        background: #245d33;
+      }
+
+      .page-wrap {
+        padding: 35px 28px 20px;
+        min-height: calc(100vh - 80px);
+      }
+
+      .titulo {
+        font-family: cursive;
+        font-size: 2.3rem;
+        color: #6b565f;
+        margin-bottom: 18px;
+      }
+
+      .texto {
+        max-width: 520px;
+        color: #6f5a63;
+        font-size: 1.08rem;
+        line-height: 1.8;
+        margin-bottom: 22px;
+      }
+
+      .product-img {
+        width: 100%;
+        max-width: 260px;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .btn-soft {
+        background: #eadedb;
+        border: 1px solid #d7c4bf;
+        color: #4f3f4a;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-family: cursive;
+      }
+
+      .btn-soft:hover {
+        background: #dfcfcb;
+      }
+
+      .qty-box {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #d7c4bf;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #eadedb;
+      }
+
+      .qty-btn {
+        border: none;
+        background: transparent;
+        width: 38px;
+        height: 38px;
+        font-size: 1.2rem;
+        color: #7a686f;
+      }
+
+      .qty-value {
+        width: 40px;
+        text-align: center;
+        font-weight: bold;
+        color: #7a686f;
+      }
+
+      .btn-buy {
+        background: #2f7a43;
+        border: none;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px 28px;
+        font-weight: 700;
+      }
+
+      .btn-buy:hover {
+        background: #245d33;
+        color: #fff;
+      }
+
+      .carrito-msg {
+        margin-top: 15px;
+        font-size: 1rem;
+        color: #2f7a43;
+        font-weight: bold;
+      }
+
+      #alerta {
+        max-width: 1200px;
+        margin: 16px auto 0;
+        padding-inline: 18px;
+      }
+
+      @media (max-width: 991px) {
+        .titulo {
+          font-size: 2rem;
+        }
+
+        .navbar-hound .nav-link {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-hound px-3 px-lg-4 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="inicio.html">
+          <img
+            src="./img/houndlogo.jpg"
+            alt="HOUND logo"
+            class="logo-mini"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navHound"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navHound">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="descargas.html">Descargas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="comprar.html">Comprar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="informacion.html">Información</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-flex align-items-center gap-3 justify-content-center justify-content-lg-end">
+            <a href="carrito.html" class="text-decoration-none">
+              <i class="bi bi-cart3 cart-icon"></i>
+            </a>
+
+            <div class="profile-wrapper">
+              <button class="profile-btn" onclick="toggleProfileMenu()">
+                <i class="bi bi-person-circle profile-icon"></i>
+              </button>
+
+              <div class="profile-menu" id="profileMenu">
+                <p><strong>Usuario:</strong> <span id="nombreUsuario">Cargando...</span></p>
+                <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div id="alerta"></div>
+
+    <section class="page-wrap">
+      <div class="container-fluid">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="titulo">HOUND versión 1.0</h1>
+
+            <p class="texto">
+              HOUND versión 1.0 es una propuesta de vehículo terrestre orientada
+              a tareas de reconocimiento, monitoreo y apoyo en escenarios de
+              riesgo. Su diseño busca ofrecer movilidad en terrenos irregulares,
+              integración con sensores y una base tecnológica adaptable.
+            </p>
+
+            <p class="texto">
+              Esta versión representa el concepto inicial del proyecto y está
+              pensada como una plataforma académica y tecnológica para
+              exploración remota. Su adquisición incluye acceso al modelo base y
+              documentación general.
+            </p>
+
+            <div class="controls">
+              <button class="btn-soft" onclick="agregarAlCarrito()">
+                Agregar al carrito
+              </button>
+
+              <div class="qty-box">
+                <button class="qty-btn" onclick="cambiarCantidad(-1)">−</button>
+                <div class="qty-value" id="cantidad">1</div>
+                <button class="qty-btn" onclick="cambiarCantidad(1)">+</button>
+              </div>
+
+              <button class="btn-buy" onclick="comprarAhora()">Comprar</button>
+            </div>
+
+            <div class="carrito-msg" id="mensajeCarrito"></div>
+          </div>
+
+          <div class="col-lg-5 text-center">
+            <img
+              src="./img/modelohound.jpg"
+              alt="HOUND versión 1.0"
+              class="product-img"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const token = sessionStorage.getItem("token");
+      const nombre = sessionStorage.getItem("nombre");
+
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      if (nombre) {
+        document.getElementById("nombreUsuario").textContent = nombre;
+      }
+
+      let cantidad = 1;
+
+      function mostrarAlerta(mensaje, tipo) {
+        document.getElementById("alerta").innerHTML = `
+          <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+            ${mensaje}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        `;
+      }
+
+      function cambiarCantidad(valor) {
+        cantidad += valor;
+        if (cantidad < 1) cantidad = 1;
+        document.getElementById("cantidad").textContent = cantidad;
+      }
+
+      function agregarAlCarrito() {
+        const producto = {
+          nombre: "HOUND versión 1.0",
+          descripcion: "Vehículo terrestre para reconocimiento y monitoreo.",
+          precio: 15000,
+          imagen: "./img/modelohound.jpg",
+          cantidad: cantidad
+        };
+
+        let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+        const existente = carrito.find((item) => item.nombre === producto.nombre);
+
+        if (existente) {
+          existente.cantidad += producto.cantidad;
+        } else {
+          carrito.push(producto);
+        }
+
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        document.getElementById("mensajeCarrito").textContent =
+          "Producto agregado al carrito correctamente.";
+      }
+
+      function comprarAhora() {
+        agregarAlCarrito();
+        window.location.href = "carrito.html";
+      }
+
+      function toggleProfileMenu() {
+        document.getElementById("profileMenu").classList.toggle("show");
+      }
+
+      function cerrarSesion() {
+        if (!confirm("¿Seguro que deseas cerrar sesión?")) return;
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      }
+
+      window.addEventListener("click", function (e) {
+        const menu = document.getElementById("profileMenu");
+        const button = document.querySelector(".profile-btn");
+
+        if (menu && button && !menu.contains(e.target) && !button.contains(e.target)) {
+          menu.classList.remove("show");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOUND — Descargas</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #efe08d;
+        color: #6b565f;
+      }
+
+      .navbar-hound {
+        background: #0b1823;
+        border-top: 3px solid #d9b85a;
+      }
+
+      .navbar-hound .nav-link {
+        color: #f4f0e6 !important;
+        font-weight: 700;
+        text-decoration: none;
+        font-family: cursive;
+        font-size: 1.1rem;
+        margin: 0 10px;
+      }
+
+      .logo-mini {
+        height: 54px;
+        object-fit: contain;
+      }
+
+      .cart-icon,
+      .profile-icon {
+        font-size: 2.1rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .profile-wrapper {
+        position: relative;
+      }
+
+      .profile-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .profile-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        background: #fff8db;
+        border: 1px solid #d8c89c;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+        min-width: 220px;
+        padding: 12px;
+        display: none;
+        z-index: 999;
+      }
+
+      .profile-menu.show {
+        display: block;
+      }
+
+      .profile-menu p {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #6a5560;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: #2f7a43;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+
+      .logout-btn:hover {
+        background: #245d33;
+      }
+
+      .left-img {
+        width: 100%;
+        height: 100%;
+        min-height: 520px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .content-wrap {
+        padding: 38px 28px 18px;
+        background: #efe08d;
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .download-block {
+        background: #fff8db;
+        border: 1px solid #e2d4b0;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      }
+
+      .download-link {
+        display: inline-block;
+        color: #6b565f;
+        text-decoration: underline;
+        font-family: cursive;
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+      }
+
+      .download-link:hover {
+        color: #4d3f46;
+      }
+
+      .pdf-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #c82323;
+        color: #fff;
+        border-radius: 6px;
+        font-size: 1rem;
+        padding: 2px 7px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+
+      .download-text {
+        color: #6f5a63;
+        font-size: 1.08rem;
+        line-height: 1.8;
+        margin-bottom: 24px;
+      }
+
+      .download-text:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        font-family: cursive;
+        font-size: 2.4rem;
+        color: #6b565f;
+        margin-bottom: 20px;
+      }
+
+      @media (max-width: 991px) {
+        .navbar-hound .nav-link {
+          font-size: 1rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .download-link {
+          font-size: 1.4rem;
+        }
+
+        .content-wrap {
+          padding: 24px 18px;
+        }
+
+        .left-img {
+          min-height: 280px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-hound px-3 px-lg-4 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="inicio.html">
+          <img
+            src="./img/houndlogo.jpg"
+            alt="HOUND logo"
+            class="logo-mini"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navHound"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navHound">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="descargas.html">Descargas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="comprar.html">Comprar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="informacion.html">Información</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-flex align-items-center gap-3 justify-content-center justify-content-lg-end">
+            <a href="carrito.html" class="text-decoration-none">
+              <i class="bi bi-cart3 cart-icon"></i>
+            </a>
+
+            <div class="profile-wrapper">
+              <button class="profile-btn" onclick="toggleProfileMenu()">
+                <i class="bi bi-person-circle profile-icon"></i>
+              </button>
+
+              <div class="profile-menu" id="profileMenu">
+                <p><strong>Usuario:</strong> <span id="nombreUsuario">Cargando...</span></p>
+                <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section class="container-fluid px-0">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <img
+            class="left-img"
+            src="./img/photo.jpg"
+            alt="Robot HOUND en zona de rescate"
+          />
+        </div>
+
+        <div class="col-lg-7">
+          <div class="content-wrap">
+            <div class="download-block">
+              <h1 class="section-title">Centro de descargas</h1>
+
+              <a class="download-link" href="./files/firmware-actual.bin" download>
+                Descargar Firmware Actual: 123.4567.89
+              </a>
+              <p class="download-text">
+                Esta versión del firmware está optimizada para el funcionamiento
+                actual de HOUND. Incluye mejoras en la estabilidad del sistema,
+                mejor respuesta en la movilidad del vehículo y una integración
+                más eficiente con los sensores de monitoreo y reconocimiento en
+                campo.
+              </p>
+
+              <a class="download-link" href="./files/firmware-anterior.bin" download>
+                Descargar Firmware Antiguo: 234.5678.90
+              </a>
+              <p class="download-text">
+                La versión anterior se mantiene disponible para fines de prueba,
+                compatibilidad y comparación entre actualizaciones. Puede ser
+                útil en entornos académicos o de desarrollo donde se necesite
+                revisar el comportamiento previo del sistema.
+              </p>
+
+              <a class="download-link" href="./files/manual-hound.pdf" download>
+                Descargar Manual del Usuario
+                <span class="pdf-badge">PDF</span>
+              </a>
+              <p class="download-text">
+                El manual del usuario contiene la guía general de instalación,
+                configuración inicial, uso del sistema, recomendaciones de
+                seguridad y descripción de los principales módulos del proyecto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const token = sessionStorage.getItem("token");
+      const nombre = sessionStorage.getItem("nombre");
+
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      if (nombre) {
+        document.getElementById("nombreUsuario").textContent = nombre;
+      }
+
+      function toggleProfileMenu() {
+        document.getElementById("profileMenu").classList.toggle("show");
+      }
+
+      function cerrarSesion() {
+        if (!confirm("¿Seguro que deseas cerrar sesión?")) return;
+        sessionStorage.clear();
+        window.location.href = "login.html";
+      }
+
+      window.addEventListener("click", function (e) {
+        const menu = document.getElementById("profileMenu");
+        const button = document.querySelector(".profile-btn");
+
+        if (
+          menu &&
+          button &&
+          !menu.contains(e.target) &&
+          !button.contains(e.target)
+        ) {
+          menu.classList.remove("show");
+        }
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
