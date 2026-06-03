@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zonas — HOUND</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3e29a;
+        color: #4f3f4a;
+      }
+
+      .navbar-hound {
+        background: #0b1823;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .navbar-hound .nav-link {
+        color: #f4f0e6 !important;
+        font-weight: 700;
+        font-size: 1.2rem;
+        font-family: cursive;
+        margin: 0 10px;
+      }
+
+      .logo-mini {
+        height: 50px;
+        object-fit: contain;
+      }
+
+      .cart-icon,
+      .profile-icon {
+        font-size: 2.1rem;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .profile-wrapper {
+        position: relative;
+      }
+
+      .profile-btn {
+        background: transparent;
+        border: none;
+        padding: 0;
+      }
+
+      .profile-menu {
+        position: absolute;
+        top: 48px;
+        right: 0;
+        background: #fff8db;
+        border: 1px solid #d8c89c;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+        min-width: 220px;
+        padding: 12px;
+        display: none;
+        z-index: 999;
+      }
+
+      .profile-menu.show {
+        display: block;
+      }
+
+      .profile-menu p {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #6a5560;
+      }
+
+      .logout-btn {
+        width: 100%;
+        background: #2f7a43;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-weight: 700;
+      }
+
+      .logout-btn:hover {
+        background: #245d33;
+      }
+
+      .hero-left {
+        background: #efe08d;
+        padding: 28px 24px 22px;
+        height: 100%;
+      }
+
+      .hero-title {
+        font-size: 4rem;
+        line-height: 1.05;
+        font-family: cursive;
+        font-weight: 700;
+        color: #6a5560;
+        margin-bottom: 10px;
+      }
+
+      .hero-subtitle {
+        color: #6f5a63;
+        font-size: 1.15rem;
+        line-height: 1.8;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        margin-top: 18px;
+        max-width: 520px;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 100%;
+        min-height: 480px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .panel-section {
+        padding: 32px 22px 40px;
+        background: #f7ebaf;
+      }
+
+      .panel-box {
+        background: rgba(255, 248, 219, 0.72);
+        border: 1px solid #d8c89c;
+        border-radius: 18px;
+        padding: 22px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      .section-title {
+        font-family: cursive;
+        font-size: 2rem;
+        color: #6a5560;
+        margin-bottom: 6px;
+      }
+
+      .section-subtitle {
+        color: #7a686f;
+      }
+
+      .btn-hound {
+        background: #2f7a43;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+      }
+
+      .btn-hound:hover {
+        background: #245d33;
+        color: white;
+      }
+
+      .table-wrap {
+        background: #fff8db;
+        border: 1px solid #d8c89c;
+        border-radius: 16px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      .table {
+        margin-bottom: 0;
+      }
+
+      .table thead th {
+        background: #efe08d;
+        color: #6a5560;
+        border-bottom: 1px solid #d8c89c;
+        font-weight: 700;
+      }
+
+      .table td,
+      .table th {
+        vertical-align: middle;
+      }
+
+      .badge {
+        text-transform: capitalize;
+      }
+
+      @media (max-width: 991px) {
+        .hero-title {
+          font-size: 3rem;
+        }
+
+        .navbar-hound .nav-link {
+          font-size: 1.05rem;
+        }
+
+        .hero-image {
+          min-height: 320px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-hound px-3 px-lg-4 py-2">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="inicio.html">
+          <img
+            src="./img/houndlogo.jpg"
+            alt="HOUND logo"
+            class="logo-mini"
+            onerror="this.style.display = 'none'"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler bg-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navHound"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navHound">
+          <ul class="navbar-nav mx-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="inicio.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="descargas.html">Descargas</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="comprar.html">Comprar</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="informacion.html">Información</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 d-flex align-items-center gap-3 justify-content-center justify-content-lg-end">
+            <a href="carrito.html" class="text-decoration-none">
+              <i class="bi bi-cart3 cart-icon"></i>
+            </a>
+
+            <div class="profile-wrapper">
+              <button class="profile-btn" onclick="toggleProfileMenu()">
+                <i class="bi bi-person-circle profile-icon"></i>
+              </button>
+
+              <div class="profile-menu" id="profileMenu">
+                <p><strong>Usuario:</strong> <span id="nombreUsuario">Cargando...</span></p>
+                <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container pt-3" id="alerta"></div>
+
+    <section class="container-fluid px-0">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-6">
+          <div class="hero-left d-flex flex-column justify-content-between h-100">
+            <div>
+              <h1 class="hero-title">Zonas</h1>
+              <p class="text-muted mb-3" id="fechaHora"></p>
+
+              <div class="hero-subtitle">
+                Aquí puedes administrar todas las zonas de operación registradas en el sistema.
+                Revisa sus datos, filtra por nombre o riesgo, agrega nuevas zonas y edítalas cuando sea necesario.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <img
+            class="hero-image"
+            src="./img/photo.jpg"
+            alt="Gestión de zonas HOUND"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <div class="container-fluid">
+        <div class="panel-box">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+            <div>
+              <h2 class="section-title">Listado de zonas</h2>
+              <p class="section-subtitle mb-0">
+                Consulta, busca, edita o elimina zonas registradas.
+              </p>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="zonas-registrar.html" class="btn btn-hound">
+                <i class="bi bi-plus-circle me-1"></i> Nueva zona
+              </a>
+            </div>
+          </div>
+
+          <div id="alerta"></div>
+
+          <div id="spinnerCarga" class="text-center py-4">
+            <div class="spinner-border text-success"></div>
+            <p class="text-muted mt-2 mb-0">Cargando zonas...</p>
+          </div>
+
+          <div id="contenedorTabla" class="d-none">
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  id="inputBuscar"
+                  class="form-control"
+                  placeholder="Buscar por nombre, terreno, riesgo, coordenadas..."
+                />
+              </div>
+              <div class="col-md-6 text-md-end">
+                <span id="contadorRegistros" class="text-muted">0 zonas</span>
+              </div>
+            </div>
+
+            <div class="table-wrap table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Tipo de terreno</th>
+                    <th>Riesgo</th>
+                    <th>Coordenadas</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaZonas"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="./js/zonas.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
